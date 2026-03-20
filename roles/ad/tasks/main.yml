@@ -1,0 +1,16 @@
+---
+# tasks file for role/ad
+- name: Installer les fonctionnalité Ad-dmain-service
+  ansible.windows.win_feature:
+    name: AD-Domain-Services
+    include_management_tools: yes
+    state: present
+
+- name: Promouvoir en tant que nouveau contrôleur de domaine (forêt)
+  win_domain:
+    dns_domain_name: lab.lan
+    safe_mode_password: "Id76795022@"
+    register: ad_promotion
+- name: Redemarrer le serveur après la promotion
+  win_reboot:
+  when: ad_promotion.reboot_required

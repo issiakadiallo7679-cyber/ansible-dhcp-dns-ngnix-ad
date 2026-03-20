@@ -1,0 +1,22 @@
+---
+# tasks file for role/bin9
+- name: installation du dns server
+  apt:
+   name: bind9
+   state: present
+   update_cache: yes
+- name: configuratuion des option
+  template:
+     src: named.conf.options.j2
+     dest: /etc/bind/named.conf.options
+  notify: restart bind9
+- name: configuration des zones local
+  template:
+    src: named.conf.local.j2
+    dest: /etc/bind/named.conf.local
+  notify: restart bind9
+- name: creation du fichier de zone
+  template:
+    src: db.lab.lan.j2
+    dest: /var/cache/bind/db.lab.lan
+  notify: restart bind9

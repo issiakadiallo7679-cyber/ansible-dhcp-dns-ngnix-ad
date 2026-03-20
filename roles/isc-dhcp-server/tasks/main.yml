@@ -1,0 +1,18 @@
+---
+# tasks file for role/dhcp
+- name: installation du server dhcp
+  apt:
+   name: isc-dhcp-server
+   state: present
+   update_cache: yes
+
+- name: configuration du server dhcp
+  template:
+    src: ../templates/dhcpd.conf.j2
+    dest: /etc/dhcp/dhcpd.conf
+
+- name: redemarage du dhcp server
+  service:
+    name: isc-dhcp-server
+    state: restarted
+    enabled: yes

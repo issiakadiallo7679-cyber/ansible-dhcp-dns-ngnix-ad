@@ -1,0 +1,7 @@
+---
+# handlers file for role/bin9
+- name: restart bind9
+  service:
+    name: bind9
+    state: restarted
+    enabled: yes

@@ -1,0 +1,19 @@
+- name: DNS Server
+  hosts: dns_servers
+  become: yes
+  roles:
+     - bind9
+  tags: bind
+
+- name: DHCP server
+  hosts: dhcp_servers
+  become: yes
+  roles:
+     - isc-dhcp-server
+  tags: dhcp
+
+- name: AD Server
+  hosts: ad_servers
+  roles:
+     - ad
+  tags: ad
